@@ -76,6 +76,7 @@ const MulstistepForm = () => {
       personalInfo: {
         fullName: "",
         profession: "",
+        image: null,
         phone: "",
         email: "",
         address: "",
@@ -96,7 +97,7 @@ const MulstistepForm = () => {
     },
     mode: "onChange",
   });
-  const { trigger, getValues,watch } = methods;
+  const { trigger, getValues, watch } = methods;
 
   const nextStep = async () => {
     let stepData;
@@ -142,7 +143,7 @@ const MulstistepForm = () => {
     setCurrentStep(Math.max(0, currentStep - 1));
   };
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data: fullSchematype) => {
     localStorage.setItem("resumeData", JSON.stringify(data));
     console.log("Final Data: ", data);
   };
@@ -183,7 +184,7 @@ const MulstistepForm = () => {
                     type="button"
                     onClick={prevStep}
                     disabled={currentStep === 0}
-                    className="flex items-center space-x-2 rounded-lg cursor-pointer bg-gray-100 px-6 py-3 text-gray-700 transition-all duration-200 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex cursor-pointer items-center space-x-2 rounded-lg bg-gray-100 px-6 py-3 text-gray-700 transition-all duration-200 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <ChevronLeft size={16} />
                     <span>Previous</span>

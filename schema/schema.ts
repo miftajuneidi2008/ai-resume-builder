@@ -1,6 +1,7 @@
 import z, { email } from "zod";
 import { de } from "zod/locales";
-
+const MAX_FILE_SIZE = 5000000; // 5MB
+const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
 export const PersonalInfoSchema = z.object({
   fullName: z.string().min(3, "Full name is required"),
   profession: z
@@ -9,6 +10,14 @@ export const PersonalInfoSchema = z.object({
     .optional()
     .or(z.literal("")),
   phone: z.string().min(10, "Phone number is required"),
+  image:z
+    .any()
+    .refine((files) => files?.length == 1, "Image is required.")
+    .refine((files) => files?.[0]?.size <= MAX_FILE_SIZE, `Max file size is 5MB.`)
+    .refine(
+      (files) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
+      ".jpg, .jpeg, .png and .webp files are accepted."
+    ).optional().or(z.literal(null)),
   email: email("Invalid email address"),
   address: z
     .string()
